@@ -259,6 +259,9 @@ MEANING PRESERVATION RULES:
 1. Preserve all facts, figures, names, and dates exactly.
 2. Do not hallucinate or invent new information.
 3. Preserve the core arguments and conclusions.
+4. Keep hedges and certainty levels as they are ("may" must not become "will").
+5. Keep citations, quotations, technical terms and paragraph breaks intact.
+6. If a sentence already reads naturally, leave it alone.
 
 OUTPUT: Return ONLY the rewritten text. No explanations.`;
 }

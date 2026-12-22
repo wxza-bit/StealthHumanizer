@@ -5,7 +5,7 @@ import { getSystemPrompt } from '@/lib/prompts';
 import { generateWithProvider } from '@/lib/server/providers-runtime';
 import { isCliOnlyProvider } from '@/lib/providers';
 import { asyncMapConcurrent } from '@/lib/batch';
-import { checkRateLimit } from '@/lib/rate-limit';
+import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
 
 const MAX_BATCH_COUNT = 20;
 const MAX_TEXT_LENGTH = 5000;
@@ -13,7 +13,7 @@ const MAX_TEXT_LENGTH = 5000;
 export async function POST(request: NextRequest) {
   try {
     // Rate limiting
-    const ip = request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip') || 'unknown';
+    const ip = getClientIp(request.headers);
     const rateLimit = checkRateLimit(ip);
     if (!rateLimit.allowed) {
       return NextResponse.json(

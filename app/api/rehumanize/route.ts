@@ -6,7 +6,7 @@ import { postprocess } from '@/lib/postprocess';
 import { detectAI } from '@/lib/detector';
 import { ModelProvider, StylePreset } from '@/lib/types';
 import { chooseImprovedRewrite, parseRehumanizedLines, replaceSentencesInText } from '@/lib/rehumanize';
-import { checkRateLimit } from '@/lib/rate-limit';
+import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
 import { humanizeWithRudra } from '@/lib/server/rudra-free';
 import { refineAcademicSentences } from '@/lib/academic-inversion';
 
@@ -16,7 +16,7 @@ const _VALID_STYLES = ['academic', 'business', 'creative', 'casual', 'technical'
 export async function POST(request: NextRequest) {
   try {
     // Rate limiting
-    const ip = request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip') || 'unknown';
+    const ip = getClientIp(request.headers);
     const rateLimit = checkRateLimit(ip, 15, 60_000); // stricter: 15 req/min for rehumanize
     if (!rateLimit.allowed) {
       return NextResponse.json(

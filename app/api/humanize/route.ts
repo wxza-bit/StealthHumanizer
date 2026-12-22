@@ -20,7 +20,7 @@ import {
 } from '@/lib/server/humanization-governance';
 import { scoreHumanLikeness } from '@/lib/server/model-runtime';
 import { asyncMapConcurrent } from '@/lib/batch';
-import { checkRateLimit } from '@/lib/rate-limit';
+import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
 import { countWords, chunkText } from '@/lib/storage';
 import { buildSentenceResults } from '@/lib/text-utils';
 import { assessSemanticFidelity } from '@/lib/semantic-fidelity';
@@ -85,7 +85,7 @@ export async function POST(request: NextRequest) {
     const startedAt = Date.now();
 
     // Rate limiting
-    const ip = request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip') || 'unknown';
+    const ip = getClientIp(request.headers);
     const rateLimit = checkRateLimit(ip);
     if (!rateLimit.allowed) {
       return NextResponse.json(
