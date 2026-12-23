@@ -62,3 +62,20 @@ nav { background:color-mix(in srgb,var(--bg) 82%,transparent) !important; backdr
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } }
 @layer utilities { .text-balance { text-wrap:balance; } }
 [class*="blur-3xl"], [class*="blur-[1"], .noise-overlay::before { display:none; }
+
+/* Landing: large type, full-width panels, soft product tiles */
+.sx-hero { background:#000; color:#fff; text-align:center; padding:clamp(4.5rem,12vw,9rem) 1.25rem; }
+.sx-hero h1 { font-size:clamp(2.75rem,8vw,6rem); font-weight:800; line-height:1.02; letter-spacing:-0.045em; }
+.sx-hero p { margin:1.25rem auto 2.25rem; max-width:34rem; font-size:1.125rem; color:#c7c7cc; }
+.sx-cta { background:#fff; color:#000; border-radius:999px; padding:.9rem 2.25rem; font-weight:700; }
+.sx-hero :focus-visible { outline-color:#fff !important; }
+.sx-tiles { display:grid; gap:.75rem; padding:.75rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr)); }
+.sx-tile { background:var(--d800); border-radius:20px; padding:3.5rem 1.5rem; text-align:center; }
+.sx-tile h2 { font-size:2.25rem; font-weight:800; letter-spacing:-0.035em; }
+.sx-tile p { margin:.5rem 0 1.5rem; color:var(--d400); }
+.sx-tile button { border:1.5px solid var(--ink); border-radius:999px; padding:.6rem 1.5rem; font-weight:700; font-size:.9rem; }
+.sx-tile button:hover { background:var(--ink); color:var(--on-ink); }
+.sx-nav .sx-tabs { background:transparent; }
+.sx-nav .sx-tabs button { background:transparent !important; color:var(--ink) !important; border-radius:0 !important; border-bottom:2px solid transparent; font-weight:700; }
+.sx-nav .sx-tabs button[aria-current] { border-bottom-color:var(--ink); }
+.sx-nav .sx-tabs button svg { display:none; }
