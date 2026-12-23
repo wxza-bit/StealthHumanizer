@@ -248,6 +248,20 @@ export function getSystemPrompt(
 
   const sampleSection = writingSample ? buildSamplePrompt(writingSample) : '';
 
+  // Plain English gets its own short prompt, so the elaborate rewriting rules don't pull it upmarket.
+  if (style === 'plain') {
+    return `Rewrite the text in very simple, casual English, like a Malaysian or other Asian undergraduate explaining it to a friend in standard English.
+
+- Rewrite every sentence. Do not keep the original fancy phrasing.
+- Use basic everyday words. Turn figures of speech into what they literally mean. For example, "a tree is negotiating its own engineering problem" becomes "a tree already has its own problem to solve".
+- Keep sentences short, one main idea each. Contractions and words like "so", "but", "also" and "because" are fine.
+- Never use dashes as punctuation. Use a full stop or a comma.
+- Keep grammar and spelling correct. No slang particles and no deliberate mistakes.
+- Keep every fact, name and number, the point of view, the level of certainty and the paragraph breaks. Add nothing.
+${sampleSection}${freezeWords?.trim() ? `\nKeep these exactly as written: ${freezeWords}` : ''}
+Return only the rewritten text.`;
+  }
+
   const freezeWordsSection = freezeWords?.trim()
     ? `\n\nFREEZE WORDS: The following words/phrases MUST be preserved exactly as written and MUST NOT be changed or replaced with synonyms:\n[${freezeWords}]\n`
     : '';

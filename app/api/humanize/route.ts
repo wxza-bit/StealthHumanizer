@@ -5,7 +5,7 @@ import { getProvider, isCliOnlyProvider } from '@/lib/providers';
 import { generateWithProvider } from '@/lib/server/providers-runtime';
 import { detectAI } from '@/lib/detector';
 import { postprocess, corpusAwarePostprocess, safeClean, intensityPostprocess, scrubAIText } from '@/lib/postprocess';
-import { perParagraph } from '@/lib/paragraphs';
+import { perParagraph, stripDashes } from '@/lib/paragraphs';
 import { localRehumanizeSentence, replaceSentencesInText } from '@/lib/rehumanize';
 import { loadStyleModelAsync, loadStyleModel, hasStyleModel } from '@/lib/style-model';
 import { calibrateWithCorpus } from '@/lib/detector';
@@ -206,7 +206,7 @@ export async function POST(request: NextRequest) {
           const postprocessed = (!isRudraFree && !isProAcademic && style !== 'plain' && enablePostprocess)
             ? perParagraph(rewritten, (p) => postprocess(p, { light: true, style: resolvedStyle as any, synonymIntensity }))
             : rewritten;
-          const final = style === 'plain' ? postprocessed : perParagraph(postprocessed, (p) => scrubAIText(p));
+          const final = style === 'plain' ? stripDashes(postprocessed) : perParagraph(postprocessed, (p) => scrubAIText(p));
           const detection = detectAI(final);
           const confidenceReport = buildConfidenceReport(detection.score);
           const runtimeModelScore = await scoreHumanLikeness(final);
@@ -415,6 +415,7 @@ export async function POST(request: NextRequest) {
     if (finalText.trim().toLowerCase() === text.trim().toLowerCase()) {
       finalText = applyHumanizeTransforms(finalText, { style: resolvedStyle });
     }
+    if (style === 'plain') finalText = stripDashes(finalText);
     const finalDetection = detectAI(finalText);
     const confidenceReport = buildConfidenceReport(finalDetection.score);
     const runtimeModelScore = await scoreHumanLikeness(finalText);
