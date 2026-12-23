@@ -124,7 +124,7 @@ export function getTheme(): 'dark' | 'light' {
   if (typeof window === 'undefined') return 'dark';
   const stored = localStorage.getItem(KEYS.THEME);
   if (stored === 'system') return getSystemThemePreference();
-  return (stored === 'light' || stored === 'dark') ? stored : getSystemThemePreference();
+  return (stored === 'light' || stored === 'dark') ? stored : 'dark';
 }
 
 export function setTheme(theme: 'dark' | 'light' | 'system'): void {

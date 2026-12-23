@@ -25,18 +25,15 @@ export default function Navbar({ activeTab, setActiveTab, theme, toggleTheme }: 
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-accent-500 to-accent-700 flex items-center justify-center shadow-lg shadow-accent-500/20 text-lg transition-transform duration-300 hover:scale-105">
-              &#x1f977;
-            </div>
             <div>
               <h1 className="text-xl font-bold text-white leading-tight">
                 <span className="hero-gradient">Stealth</span><span className="text-white">Humanizer</span>
                 <span className="text-xs ml-1.5 px-1.5 py-0.5 rounded-full bg-accent-500/20 text-accent-400 align-middle font-medium">v2.3</span>
               </h1>
-              <p className="text-xs text-dark-400">AI text humanizer &bull; Free & Open Source</p>
+              
             </div>
           </div>
-          <div className="hidden md:flex items-center gap-1 bg-dark-800/50 rounded-xl p-1">
+          <div className="hidden lg:flex items-center gap-1 bg-dark-800/50 rounded-xl p-1">
             {tabs.map(tab => {
               const Icon = tab.icon;
               return (
@@ -54,10 +51,10 @@ export default function Navbar({ activeTab, setActiveTab, theme, toggleTheme }: 
           <button onClick={toggleTheme}
             className="p-2.5 rounded-xl bg-dark-800/50 hover:bg-dark-700/50 transition-all duration-200 hover:scale-105"
             aria-label="Toggle theme">
-            {theme === 'dark' ? <Sun className="w-5 h-5 text-yellow-400" /> : <Moon className="w-5 h-5 text-dark-600" />}
+            {theme === 'dark' ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
           </button>
         </div>
-        <div className="md:hidden flex items-center gap-1 pb-3 overflow-x-auto">
+        <div className="lg:hidden flex items-center gap-1 pb-3 overflow-x-auto">
           {tabs.map(tab => {
             const Icon = tab.icon;
             return (
