@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
     if (!Array.isArray(flaggedSentences) || flaggedSentences.length === 0) {
       return NextResponse.json({ success: false, error: 'flaggedSentences is required' }, { status: 400 });
     }
-    const isFreeOrLocal = model === 'rudra-free' || model === 'pro-academic' || model === 'privacy' || model === 'ollama' || model === 'lmstudio' || model === 'vllm';
+    const isFreeOrLocal = model === 'rudra-free' || model === 'pro-academic' || model === 'privacy' || model === 'ollama' || model === 'lm-studio' || model === 'vllm';
     if (!model || (!apiKey && !isFreeOrLocal)) {
       return NextResponse.json({ success: false, error: 'API key is required for this provider' }, { status: 400 });
     }

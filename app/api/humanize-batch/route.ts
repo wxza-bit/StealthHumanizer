@@ -3,7 +3,7 @@ import { detectAI } from '@/lib/detector';
 import { postprocess } from '@/lib/postprocess';
 import { getSystemPrompt } from '@/lib/prompts';
 import { generateWithProvider } from '@/lib/server/providers-runtime';
-import { isCliOnlyProvider } from '@/lib/providers';
+import { isCliOnlyProvider, sanitizeProviderErrorMessage } from '@/lib/providers';
 import { asyncMapConcurrent } from '@/lib/batch';
 import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
 
@@ -67,7 +67,7 @@ export async function POST(request: NextRequest) {
           const detection = detectAI(humanized);
           return { index, input: text, output: humanized, finalScore: detection.score, error: null };
         } catch (err: unknown) {
-          const message = err instanceof Error ? err.message : 'Unknown error';
+          const message = sanitizeProviderErrorMessage(err instanceof Error ? err.message : '', [apiKey]) || 'Provider request failed';
           return { index, error: message, input: text, output: null };
         }
       },
