@@ -5,6 +5,7 @@ import { getProvider, isCliOnlyProvider } from '@/lib/providers';
 import { generateWithProvider } from '@/lib/server/providers-runtime';
 import { detectAI } from '@/lib/detector';
 import { postprocess, corpusAwarePostprocess, safeClean, intensityPostprocess, scrubAIText } from '@/lib/postprocess';
+import { perParagraph } from '@/lib/paragraphs';
 import { localRehumanizeSentence, replaceSentencesInText } from '@/lib/rehumanize';
 import { loadStyleModelAsync, loadStyleModel, hasStyleModel } from '@/lib/style-model';
 import { calibrateWithCorpus } from '@/lib/detector';
@@ -203,9 +204,9 @@ export async function POST(request: NextRequest) {
           // Same bypass as the single-text path: rudra-free and pro-academic
           // outputs are already clean — the synonym/corpus layers damage them.
           const postprocessed = (!isRudraFree && !isProAcademic && enablePostprocess)
-            ? postprocess(rewritten, { light: true, style: resolvedStyle as any, synonymIntensity })
+            ? perParagraph(rewritten, (p) => postprocess(p, { light: true, style: resolvedStyle as any, synonymIntensity }))
             : rewritten;
-          const final = scrubAIText(postprocessed);
+          const final = perParagraph(postprocessed, (p) => scrubAIText(p));
           const detection = detectAI(final);
           const confidenceReport = buildConfidenceReport(detection.score);
           const runtimeModelScore = await scoreHumanLikeness(final);
@@ -281,12 +282,12 @@ export async function POST(request: NextRequest) {
       // ==================== LAYER 2: Post-Processing ====================
       // Always apply corpus-aware post-processing if model is loaded
       if (useCorpus) {
-        currentText = corpusAwarePostprocess(currentText);
+        currentText = perParagraph(currentText, (p) => corpusAwarePostprocess(p));
       }
       // Also apply regular post-processing if toggled on (ALWAYS light mode to
       // prevent destructive transformations like reordering/randomization)
       if (enablePostprocess) {
-        currentText = postprocess(currentText, { light: true, style: resolvedStyle as any, synonymIntensity });
+        currentText = perParagraph(currentText, (p) => postprocess(p, { light: true, style: resolvedStyle as any, synonymIntensity }));
       }
 
       // ==================== LAYER 3: Multi-Model Chain ====================
@@ -314,7 +315,7 @@ export async function POST(request: NextRequest) {
       // ==================== LAYER 4: Final Polish ====================
       if (enablePostprocess) {
         // Light post-process pass after chain
-        currentText = postprocess(currentText, { light: true, synonymIntensity });
+        currentText = perParagraph(currentText, (p) => postprocess(p, { light: true, synonymIntensity }));
       }
     }
 
@@ -343,7 +344,7 @@ export async function POST(request: NextRequest) {
 
           // Apply light post-processing after each self-check fix
           if (enablePostprocess) {
-            currentText = postprocess(currentText, { light: true, style: resolvedStyle as any });
+            currentText = perParagraph(currentText, (p) => postprocess(p, { light: true, style: resolvedStyle as any }));
           }
         } catch { break; }
       }
@@ -375,14 +376,14 @@ export async function POST(request: NextRequest) {
         // if postprocessing drifts far from what the LLM itself produced.
         originalText: humanizedText,
         candidateText: currentText,
-        fallbackText: safeClean(humanizedText),
+        fallbackText: perParagraph(humanizedText, (p) => safeClean(p)),
         minLexicalOverlap: 0.35,
         minLengthRatio: 0.6,
         maxLengthRatio: 1.5,
       });
       finalText = guard.text;
       // Intensity-driven anti-detector pass (after the guard so it is never reverted).
-      finalText = intensityPostprocess(finalText, intensity, { style: resolvedStyle as any });
+      finalText = perParagraph(finalText, (p) => intensityPostprocess(p, intensity, { style: resolvedStyle as any }));
 
       // Ninja: surgically rewrite ONLY the lowest-scoring sentences using the
       // OFFLINE local rehumanizer (no extra LLM pass -> no added fingerprints).
@@ -398,10 +399,10 @@ export async function POST(request: NextRequest) {
           .filter((r) => r.replacement && r.replacement.trim() !== r.original.trim());
         if (replacements.length > 0) {
           finalText = replaceSentencesInText(finalText, replacements);
-          finalText = intensityPostprocess(finalText, 'aggressive', { style: resolvedStyle as any });
+          finalText = perParagraph(finalText, (p) => intensityPostprocess(p, 'aggressive', { style: resolvedStyle as any }));
         }
       }
-      finalText = scrubAIText(finalText);
+      finalText = perParagraph(finalText, (p) => scrubAIText(p));
     }
 
     // GUARANTEED NON-ZERO TRANSFORMATION GUARD:

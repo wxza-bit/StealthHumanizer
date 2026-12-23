@@ -130,16 +130,3 @@ export function checkRateLimit(
   const remaining = Math.max(0, maxRequests - bucket.count);
   return { allowed: bucket.count <= maxRequests, remaining };
 }
-
-/**
- * Client IP for rate limiting. Prefer x-real-ip (set by Vercel or your reverse
- * proxy); otherwise take the LAST x-forwarded-for hop, since earlier entries
- * are supplied by the client and can be forged.
- */
-export function getClientIp(headers: Headers): string {
-  return (
-    headers.get('x-real-ip')?.trim() ||
-    headers.get('x-forwarded-for')?.split(',').pop()?.trim() ||
-    'unknown'
-  );
-}
