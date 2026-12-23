@@ -79,3 +79,10 @@ nav { background:color-mix(in srgb,var(--bg) 82%,transparent) !important; backdr
 .sx-nav .sx-tabs button { background:transparent !important; color:var(--ink) !important; border-radius:0 !important; border-bottom:2px solid transparent; font-weight:700; }
 .sx-nav .sx-tabs button[aria-current] { border-bottom-color:var(--ink); }
 .sx-nav .sx-tabs button svg { display:none; }
+
+.sx-presets { display:grid; gap:.5rem; grid-template-columns:repeat(auto-fill,minmax(11rem,1fr)); }
+button.sx-preset { text-align:left; padding:.85rem 1rem; border:1px solid var(--d700); border-radius:14px; }
+.sx-preset strong { display:block; font-size:.95rem; }
+.sx-preset span { display:block; font-size:.8rem; color:var(--d400); }
+button.sx-preset:hover { border-color:var(--ink); }
+button.sx-preset[aria-pressed="true"] { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); background:var(--d800); }

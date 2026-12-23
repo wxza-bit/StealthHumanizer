@@ -35,7 +35,7 @@ export interface Provider {
 
 // ==================== HUMANIZATION TYPES ====================
 
-export type StylePreset = 'humanize' | 'academic' | 'casual' | 'professional' | 'creative' | 'technical' | 'stealth';
+export type StylePreset = 'humanize' | 'academic' | 'casual' | 'professional' | 'creative' | 'technical' | 'stealth' | 'plain';
 
 // Stealth intensity: how hard the deterministic anti-detector layer pushes.
 // light = minimal touch (max fidelity); ninja = full stealth + surgical rewrite

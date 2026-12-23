@@ -28,14 +28,15 @@ const ComparisonChart = dynamic(
   { ssr: false, loading: () => <div className="h-[220px] bg-dark-800/50 rounded-xl animate-pulse" /> },
 );
 
-const STYLES: { id: StylePreset; name: string; icon: string }[] = [
-  { id: 'stealth', name: 'Stealth', icon: '🥷' },
-  { id: 'humanize', name: 'Humanize', icon: '🧑' },
-  { id: 'academic', name: 'Academic', icon: '🎓' },
-  { id: 'professional', name: 'Professional', icon: '💼' },
-  { id: 'casual', name: 'Casual', icon: '☕' },
-  { id: 'creative', name: 'Creative', icon: '🎨' },
-  { id: 'technical', name: 'Technical', icon: '⚙️' },
+const STYLES: { id: StylePreset; name: string; desc: string }[] = [
+  { id: 'plain', name: 'Plain English', desc: 'Simple words, clear sentences' },
+  { id: 'humanize', name: 'Humanize', desc: 'Everyday natural tone' },
+  { id: 'academic', name: 'Academic', desc: 'Formal and precise' },
+  { id: 'professional', name: 'Professional', desc: 'Direct and businesslike' },
+  { id: 'casual', name: 'Casual', desc: 'Relaxed and friendly' },
+  { id: 'creative', name: 'Creative', desc: 'Vivid and expressive' },
+  { id: 'technical', name: 'Technical', desc: 'Exact terms, step by step' },
+  { id: 'stealth', name: 'Stealth', desc: 'Heavier automatic rewriting' },
 ];
 
 const LANGUAGES = [
@@ -899,14 +900,14 @@ export default function Humanizer({ showToast, onGoToSettings, isFirstVisit }: H
       {/* Controls */}
       <div className="space-y-4">
         {/* Style */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+        <div>
           <div>
             <label className="block text-sm font-medium text-dark-300 mb-2">Writing Style</label>
-            <div className="flex gap-2 flex-wrap">
+            <div className="sx-presets">
               {STYLES.map(s => (
-                <button key={s.id} onClick={() => setStyle(s.id)}
-                  className={`px-2 py-1.5 sm:px-3 sm:py-2 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-1 ${style === s.id ? 'bg-accent-500 text-white shadow-lg shadow-accent-500/25' : 'bg-dark-800 text-dark-300 hover:text-white hover:bg-dark-700'}`}>
-                  <span>{s.icon}</span> {s.name}
+                <button key={s.id} onClick={() => setStyle(s.id)} aria-pressed={style === s.id} className="sx-preset">
+                  <strong>{s.name}</strong>
+                  <span>{s.desc}</span>
                 </button>
               ))}
             </div>

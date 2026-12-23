@@ -203,10 +203,10 @@ export async function POST(request: NextRequest) {
           }
           // Same bypass as the single-text path: rudra-free and pro-academic
           // outputs are already clean — the synonym/corpus layers damage them.
-          const postprocessed = (!isRudraFree && !isProAcademic && enablePostprocess)
+          const postprocessed = (!isRudraFree && !isProAcademic && style !== 'plain' && enablePostprocess)
             ? perParagraph(rewritten, (p) => postprocess(p, { light: true, style: resolvedStyle as any, synonymIntensity }))
             : rewritten;
-          const final = perParagraph(postprocessed, (p) => scrubAIText(p));
+          const final = style === 'plain' ? postprocessed : perParagraph(postprocessed, (p) => scrubAIText(p));
           const detection = detectAI(final);
           const confidenceReport = buildConfidenceReport(detection.score);
           const runtimeModelScore = await scoreHumanLikeness(final);
@@ -278,7 +278,7 @@ export async function POST(request: NextRequest) {
     // outputs and actively degrades their text — running it would mangle
     // contractions, re-introduce AI fingerprints, and shorten the output.
     // Bypass every post-LLM layer for both and let the output stand as-is.
-    if (!isRudraFree && !isProAcademic) {
+    if (!isRudraFree && !isProAcademic && style !== 'plain') {
       // ==================== LAYER 2: Post-Processing ====================
       // Always apply corpus-aware post-processing if model is loaded
       if (useCorpus) {
@@ -360,7 +360,8 @@ export async function POST(request: NextRequest) {
     let finalText: string;
     if (isRudraFree) {
       finalText = currentText;
-    } else if (isProAcademic) {
+    } else if (isProAcademic || style === 'plain') {
+      // Plain English also keeps the model's own wording.
       // The inversion engine already de-clichés and grammar-gates its output
       // internally. scrubAIText's de-pronoun transforms and intensity
       // rewrites would re-mangle academic register on top of a clean result.
