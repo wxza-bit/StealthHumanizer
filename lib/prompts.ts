@@ -178,7 +178,12 @@ OUTPUT: Return ONLY the rewritten text. No explanations.`;
 // ==================== STYLE-SPECIFIC RULES ====================
 
 const STYLE_OVERLAYS: Record<StylePreset, string> = {
-  plain: `Style: Plain English. Use common everyday words and clear, direct sentences with one main idea each. Keep the grammar correct. Prefer the simple word over the fancy one ("use", not "utilize"). No filler, stock transitions or idioms. Keep the writer's point of view ("we" stays "we"), every fact, the level of certainty and the paragraph breaks. Do not add anything.`,
+  plain: `Style: Simple, super casual English, the way a Malaysian or other Asian undergraduate explains something to a friend in standard English. These style rules override any formal wording rules above.
+- Use common everyday words. Short to medium sentences, one main idea each.
+- Sound like normal daily talk. Contractions are good. Linking words like "so", "but", "also" and "because" are fine.
+- Keep grammar and spelling correct. No slang particles, no deliberate mistakes, no exaggerated accent.
+- No fancy words, idioms, stock transitions or polished slogans.
+- Keep the writer's point of view ("we" stays "we"), every fact, the level of certainty and the paragraph breaks. Do not add opinions, examples or experiences.`,
   humanize: `Style: General Natural. High burstiness — mix short punchy sentences (4-8 words) with medium ones. Use clear, direct words and natural contractions (it's, don't, isn't). Never use AI clichés like furthermore, moreover, additionally, delve, tapestry, multifaceted, in conclusion, ultimately. Do not add conversational pronouns.`,
   academic: `Style: Elite Academic (Q1 Journal Humanized). Clear, objective, evidence-grounded research writing. Avoid robotic filler and stock transitions (do NOT use "furthermore", "moreover", "in conclusion", "it is important to note"). Vary sentence lengths naturally. Use precise domain terminology without stiff AI collocations.`,
   casual: `Style: Casual and friendly, like explaining something to a colleague. Use contractions freely. Keep it relaxed and conversational, but every sentence must still be complete and grammatically correct — no fragments or unfinished thoughts.`,
