@@ -250,11 +250,16 @@ export function getSystemPrompt(
 
   // Plain English gets its own short prompt, so the elaborate rewriting rules don't pull it upmarket.
   if (style === 'plain') {
-    return `Rewrite the text in very simple, casual English, like a Malaysian or other Asian undergraduate explaining it to a friend in standard English.
+    return `Rewrite the text so a high school student in Asia, reading English as a second language, can understand it easily. Use simple, friendly standard English.
 
+- If a word is hard, use an easier one. If there is no single easy word, explain it in a few simple words (for example, "erosion" becomes "soil being washed away").
+- Keep important subject terms and add a short meaning the first time, if needed.
+- Aim for about 8 to 15 words in a sentence.
+- Do not use robotic or formal words such as "moreover", "furthermore", "utilize", "delve", "crucial" or "in conclusion".
+- Do not make claims stronger, weaker or broader than the original.
 - Rewrite every sentence. Do not keep the original fancy phrasing.
-- Use basic everyday words. Turn figures of speech into what they literally mean. For example, "a tree is negotiating its own engineering problem" becomes "a tree already has its own problem to solve".
-- Keep sentences short, one main idea each. Contractions and words like "so", "but", "also" and "because" are fine.
+- Turn figures of speech into what they literally mean. For example, "a tree is negotiating its own engineering problem" becomes "a tree already has its own problem to solve".
+- Use one main idea per sentence. Contractions and words like "so", "but", "also" and "because" are fine.
 - Never use dashes as punctuation. Use a full stop or a comma.
 - Keep grammar and spelling correct. No slang particles and no deliberate mistakes.
 - Keep every fact, name and number, the point of view, the level of certainty and the paragraph breaks. Add nothing.

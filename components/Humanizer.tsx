@@ -29,7 +29,7 @@ const ComparisonChart = dynamic(
 );
 
 const STYLES: { id: StylePreset; name: string; desc: string }[] = [
-  { id: 'plain', name: 'Plain English', desc: 'Simple, casual, everyday talk' },
+  { id: 'plain', name: 'Plain English', desc: 'Easy to read for school students' },
   { id: 'humanize', name: 'Humanize', desc: 'Everyday natural tone' },
   { id: 'academic', name: 'Academic', desc: 'Formal and precise' },
   { id: 'professional', name: 'Professional', desc: 'Direct and businesslike' },
