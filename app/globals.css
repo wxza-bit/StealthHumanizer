@@ -86,3 +86,8 @@ button.sx-preset { text-align:left; padding:.85rem 1rem; border:1px solid var(--
 .sx-preset span { display:block; font-size:.8rem; color:var(--d400); }
 button.sx-preset:hover { border-color:var(--ink); }
 button.sx-preset[aria-pressed="true"] { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); background:var(--d800); }
+
+/* Signature beside the version badge: small italic with a hand-drawn underline */
+.sx-sign { position:relative; display:inline-block; margin-left:.5rem; vertical-align:middle; white-space:nowrap; font-family:"Snell Roundhand","Segoe Script",cursive; font-size:.8rem; font-weight:400; letter-spacing:0; color:var(--d400); transform:rotate(-4deg); }
+.sx-sign b { font-weight:700; color:var(--ink); }
+.sx-sign::after { content:""; position:absolute; left:8%; right:-4%; bottom:-3px; height:5px; border-bottom:1.5px solid var(--ink); border-radius:0 0 50% 50%; opacity:.5; }
